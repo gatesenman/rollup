@@ -5,12 +5,14 @@ import argParser from 'yargs-parser';
 import package_ from '../package.json' with { type: 'json' };
 import { commandAliases } from '../src/utils/options/mergeOptions';
 import { flushOutput } from './logging';
+import { normalizeCliDashOptions } from './normalizeCliDashOptions';
 import run from './run/index';
 
 const command = argParser(process.argv.slice(2), {
 	alias: commandAliases,
 	configuration: { 'camel-case-expansion': false }
 });
+normalizeCliDashOptions(command, process.argv.slice(2));
 
 if (command.help || (process.argv.length <= 2 && process.stdin.isTTY)) {
 	console.log(`\n${help}\n`);
